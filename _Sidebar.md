@@ -1,5 +1,5 @@
 * [Kaldi](https://github.com/benwwchen/some-notes/wiki/Kaldi)
-  * [[Overview]]
+  * [Overview](https://github.com/benwwchen/some-notes/wiki/Kaldi)
     * Terminoloty
     * Overall Procedure
   * [[Procedure]]
