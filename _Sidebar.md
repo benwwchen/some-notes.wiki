@@ -11,6 +11,5 @@
     6. Train triphone models
     7. Re-align audio with the acoustic models & re-train triphone models
 
-
-
+* [[Some Unix Commands]]
     
