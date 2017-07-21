@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+**Table of Contents**
 
 - [Some Unix Commands](#some-unix-commands)
   - [References](#references)
@@ -24,8 +24,9 @@
   - [参数代换](#%E5%8F%82%E6%95%B0%E4%BB%A3%E6%8D%A2)
     - [xargs](#xargs)
   - [文本处理](#%E6%96%87%E6%9C%AC%E5%A4%84%E7%90%86)
-    - [awk](#awk)
+    - [正则表达式](#%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F)
     - [sed](#sed)
+    - [awk](#awk)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -58,6 +59,12 @@ grep [-acinv] [--color=auto] '搜索串' filename
 -n: 带行号输出
 -v: 反向选择
 --color=auto: 关键字加颜色
+
+高级选项：
+-A: after, 匹配行后续n行也输出
+-B: before, 匹配行前面n行也输出
+eg. 
+cat xxx | grep -A3 -B2 'abc'
 ```
 
 ## 排序
@@ -184,6 +191,67 @@ xargs [-0epn] command
 -n: 每次传参数的个数（按照这个参数数量多次调用命令）
 ```
 ## 文本处理
-### awk
+### 正则表达式
+
+基本部分：
+
+- `[]`: 匹配一个字符
+- `[^]`: 反向匹配一个字符
+- `[]`中的`-`: 匹配字符范围
+- `^`: 行首匹配
+- `$`: 行末匹配
+- `.`: 匹配一个任意字符（除换行符外）
+- `*`: 前一个字符出现零次或以上 
+  `如：o* 表示空或一个以上o`
+- `{}`: 匹配连续个字符（需转义，即`\{`和`\}`） 
+  `如：go\{2,\}g 表示两个g之间有至少2个o`
+  
+扩展部分（除()外都需要转义，如果要搜转义）：
+
+- `+`: 前一个字符出现一次或以上
+- `?`: 前一个字符出现零次或一次
+- `<``>`: 词首定位、词尾定位
+- `|`: 或
+- `()`
+
+
+
+例子：
+
+- `^$`: 空白行
+- `[0-9][0-9]*`: 任意数字串
+
 
 ### sed
+替换、删除、添加、获取特定行内容
+
+```
+sed [-nefr] [动作]
+-n: 安静模式，不输出输入的内容
+-e: 命令行模式
+-f: 执行文件内的sed动作
+-r: 使用扩展型正则表达式（默认基础）
+-i: 直接修改文件内容而非输出
+
+动作：[n1[,n2]]function
+n1,n2: （可选）操作行号范围（$表示最后一行）
+行号可以是/RegEX/,表示匹配行
+n1,+n2 表示从n1起的n2行
+n1~n2 表示从n1行起每隔n2行
+
+function:
+a: 添加，后接字符串，在新一行（下一行）添加
+i: 插入，后接字符串，在新一行（上一行）添加
+c: 整行替换，后接字符串，替换n1,n2行号范围的内容
+s: 替换（如 1,20s/old/new/g）
+d: 删除
+p: 输出特定行号范围内容，通常与-n配合使用
+
+
+```
+
+1. 多行用反斜线然后换行来实现
+2. 
+
+### awk
+
