@@ -12,4 +12,4 @@
     7. Re-align audio with the acoustic models & re-train triphone models
 
 * [[Some Unix Commands]]
-    
+* [[Perl Basics]]
