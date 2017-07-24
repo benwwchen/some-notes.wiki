@@ -89,7 +89,10 @@ while(($key, $value) = each %hash)
 ```
 if(...) { ... } elsif(...) { ... } else { ... }
 
-while($a < 5) { ... }
+while(chomp($i=<STDIN>)) {
+    next if ($i == 5); # 类似 continue
+    last unless ($i > 10); # 类似 break
+}
 
 for(my $i = 0; $i < 10; $i++) { ... }
 for $i (0..9) {Code Segment}
