@@ -1,5 +1,5 @@
-| [[Home]] | [[Kaldi]] |
---- | ---
+| [[Home]] | [[Kaldi]] |  [[Some Unix Commands]] |
+--- | --- | ---
 
 ## Kaldi
 
