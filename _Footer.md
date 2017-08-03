@@ -1,5 +1,5 @@
 | [[Home]] | [[Kaldi]] | [[Kaldi DNN Simple Notes]] | [[Some Unix Commands]] | [[Perl Basics]] |
---- | --- | --- | ---
+--- | --- | --- | --- | ---
 
 ## Kaldi
 
