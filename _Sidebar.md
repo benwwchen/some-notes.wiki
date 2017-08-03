@@ -10,6 +10,7 @@
     5. Align audio with the acoustic models
     6. Train triphone models
     7. Re-align audio with the acoustic models & re-train triphone models
+  * [[Kaldi DNN Simple Notes]]
 
 * [[Some Unix Commands]]
 * [[Perl Basics]]
